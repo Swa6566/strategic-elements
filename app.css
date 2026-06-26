@@ -1,0 +1,556 @@
+/* ============================================================
+   Layout primitives
+   ============================================================ */
+
+.section-wrap {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 48px 24px;
+  border-bottom: 1px solid var(--paper-line);
+}
+.section-wrap:last-of-type {
+  border-bottom: none;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+.section-sub {
+  color: var(--ink-dim);
+  margin: 0 0 20px;
+  max-width: 60ch;
+}
+.status-line {
+  color: var(--ink-faint);
+  font-style: italic;
+}
+
+/* ============================================================
+   Status banner
+   ============================================================ */
+
+.status-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 10px 24px;
+  font-size: 13px;
+  color: var(--clay-deep);
+}
+.status-banner-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--clay);
+  flex-shrink: 0;
+}
+.status-banner p {
+  margin: 0;
+}
+
+/* ============================================================
+   Hero
+   ============================================================ */
+
+.hero {
+  border-bottom: 1px solid var(--paper-line);
+  padding: 56px 24px 44px;
+}
+.hero-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--clay-deep);
+  margin: 0 0 18px;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 4.2vw, 3.2rem);
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+  margin: 0 0 20px;
+  max-width: 22ch;
+  color: var(--ink);
+}
+.hero-thesis {
+  font-size: 1.05rem;
+  color: var(--ink-dim);
+  max-width: 62ch;
+  margin: 0 0 28px;
+}
+.hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.hero-updated {
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+.refresh-btn {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--violet);
+  color: var(--paper-raised);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 9px 16px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+.refresh-btn:hover:not(:disabled) {
+  background: var(--violet-deep);
+}
+.refresh-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* ============================================================
+   Periodic strip — signature element
+   ============================================================ */
+
+.periodic-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.element-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px 14px 12px;
+  background: var(--paper-raised);
+  border: 1.5px solid var(--paper-line-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: border-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+}
+.element-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(74, 56, 41, 0.08);
+}
+.element-tile.is-active {
+  border-color: var(--violet);
+  box-shadow: 0 0 0 3px var(--violet-wash);
+}
+.element-tile-symbol {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--clay-deep);
+}
+.element-tile.family-actinide .element-tile-symbol {
+  color: var(--violet-deep);
+}
+.element-tile-name {
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+.element-tile-change {
+  font-size: 13px;
+  margin-top: 2px;
+}
+.element-tile-ticker {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+
+.dir-up {
+  color: var(--gain);
+}
+.dir-down {
+  color: var(--loss);
+}
+.dir-flat {
+  color: var(--ink-faint);
+}
+
+/* ============================================================
+   Metrics bar
+   ============================================================ */
+
+.metrics-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  background: var(--paper-raised);
+  border: 1px solid var(--paper-line);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+}
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.metric-label {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.metric-value {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.metric-sub {
+  font-size: 13px;
+}
+
+/* ============================================================
+   Fundamentals panel
+   ============================================================ */
+
+.fundamentals-panel {
+  background: var(--paper-raised);
+  border: 1px solid var(--paper-line);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+.fundamentals-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.fundamentals-sub {
+  color: var(--ink-dim);
+  font-size: 13px;
+  margin: 4px 0 0;
+}
+.fundamentals-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.fundamentals-price-value {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.fundamentals-price-change {
+  font-size: 13px;
+}
+.fundamentals-blurb {
+  color: var(--ink-dim);
+  max-width: 62ch;
+}
+.fundamentals-note {
+  color: var(--clay-deep);
+  font-size: 13px;
+  font-style: italic;
+}
+.fundamentals-range {
+  margin: 20px 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.fundamentals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 18px;
+  margin-top: 8px;
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--paper-line);
+}
+.stat-label {
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+.stat-value {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ============================================================
+   Range gauge
+   ============================================================ */
+
+.range-gauge-track {
+  position: relative;
+  height: 8px;
+  background: var(--paper-deep);
+  border-radius: 999px;
+}
+.range-gauge-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--clay), var(--violet));
+  border-radius: 999px;
+}
+.range-gauge-marker {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--paper-raised);
+  border: 2.5px solid var(--violet);
+  transform: translate(-50%, -50%);
+}
+.range-gauge-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--ink-faint);
+  margin-top: 6px;
+}
+.range-gauge-current {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ============================================================
+   Sector chart
+   ============================================================ */
+
+.chart-frame {
+  background: var(--paper-raised);
+  border: 1px solid var(--paper-line);
+  border-radius: var(--radius);
+  padding: 16px 8px 4px;
+}
+.chart-tooltip {
+  background: var(--paper-raised);
+  border: 1px solid var(--paper-line-strong);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  box-shadow: 0 8px 24px rgba(74, 56, 41, 0.12);
+}
+.chart-tooltip-title {
+  margin: 0 0 4px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.chart-tooltip-row {
+  margin: 2px 0;
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+
+/* ============================================================
+   Supply chain diagram
+   ============================================================ */
+
+.supply-chain-row {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+.supply-chain-stage {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  min-width: 200px;
+}
+.supply-chain-card {
+  background: var(--paper-raised);
+  border: 1px solid var(--paper-line);
+  border-top: 3px solid var(--clay);
+  border-radius: var(--radius);
+  padding: 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 150px;
+}
+.supply-chain-stage-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--ink);
+}
+.supply-chain-stage-detail {
+  font-size: 13px;
+  color: var(--ink-dim);
+}
+.supply-chain-companies {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  font-size: 12px;
+  color: var(--clay-deep);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.supply-chain-arrow {
+  color: var(--violet);
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   News feed
+   ============================================================ */
+
+.news-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.news-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.news-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+  background: var(--ink-faint);
+}
+.news-dot.sentiment-positive {
+  background: var(--gain);
+}
+.news-dot.sentiment-negative {
+  background: var(--loss);
+}
+.news-title {
+  color: var(--ink);
+  font-weight: 500;
+}
+.news-title:hover {
+  color: var(--clay-deep);
+}
+.news-meta {
+  font-size: 12px;
+  color: var(--ink-faint);
+  margin: 3px 0 0;
+}
+
+/* ============================================================
+   About section
+   ============================================================ */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  margin-bottom: 20px;
+}
+.about-subhead {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0 0 8px;
+  color: var(--violet-deep);
+}
+.about-grid p {
+  color: var(--ink-dim);
+  font-size: 14px;
+  margin: 0;
+}
+.about-disclaimer {
+  font-size: 12px;
+  color: var(--ink-faint);
+  border-top: 1px solid var(--paper-line);
+  padding-top: 16px;
+}
+
+/* ============================================================
+   Glossary tooltip
+   ============================================================ */
+
+.term {
+  position: relative;
+  border-bottom: 1px dotted var(--ink-faint);
+  cursor: help;
+}
+.term-tooltip {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  width: 220px;
+  background: var(--ink);
+  color: var(--paper-raised);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  z-index: 10;
+}
+.term:hover .term-tooltip,
+.term:focus .term-tooltip {
+  display: block;
+}
+
+/* ============================================================
+   Lower grid + footer
+   ============================================================ */
+
+.lower-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 40px;
+}
+@media (max-width: 760px) {
+  .lower-grid {
+    grid-template-columns: 1fr;
+  }
+  .supply-chain-row {
+    flex-direction: column;
+  }
+  .supply-chain-arrow {
+    transform: rotate(90deg);
+    align-self: center;
+  }
+}
+
+.app-footer {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 24px 24px 48px;
+  font-size: 12px;
+  color: var(--ink-faint);
+  text-align: center;
+}

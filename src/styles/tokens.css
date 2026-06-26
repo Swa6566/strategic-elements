@@ -1,0 +1,110 @@
+/* ============================================================
+   Strategic Elements — design tokens, v2
+   ------------------------------------------------------------
+   Previous palette was an ore-dark base with oxidized-metal
+   accents (copper patina, rust amber, ore gold) — moody and
+   mineral, but heavy for a research tool you want to open daily.
+
+   This pass moves to a warm paper base — the colour of an old
+   geological survey map — with two accents pulled straight from
+   the reference board: a terracotta clay for everything that
+   reads as "this site's voice" (headings, labels, the periodic
+   tiles), and a single dusty violet reserved for emphasis and
+   structure (the top rule, active states, key numbers). Gain/
+   loss colour is tinted to the same warm family rather than
+   stock-app red/green, so the data doesn't fight the palette.
+   ============================================================ */
+
+:root {
+  /* paper */
+  --paper: #f4ece1;
+  --paper-raised: #fbf6ee;
+  --paper-deep: #e8dcc7;
+  --paper-line: rgba(74, 56, 41, 0.12);
+  --paper-line-strong: rgba(74, 56, 41, 0.22);
+
+  /* ink */
+  --ink: #3e2f24;
+  --ink-dim: #6c5944;
+  --ink-faint: #8c7a5e;
+
+  /* clay — primary accent, terracotta */
+  --clay: #a8704a;
+  --clay-deep: #8a5638;
+  --clay-bright: #c68f64;
+  --clay-wash: rgba(168, 112, 74, 0.12);
+
+  /* violet — secondary accent, used with restraint */
+  --violet: #6f4f9e;
+  --violet-deep: #54397c;
+  --violet-bright: #9b7ec7;
+  --violet-wash: rgba(111, 79, 158, 0.1);
+
+  /* data semantics, warm-tinted */
+  --gain: #4f6a42;
+  --gain-bright: #7f9c6f;
+  --loss: #aa4f37;
+  --loss-bright: #c97257;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+  --radius: 10px;
+  --radius-sm: 6px;
+  --max-width: 1180px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  background-image: radial-gradient(
+    ellipse 1100px 560px at 50% -8%,
+    var(--violet-wash),
+    transparent 60%
+  );
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+a {
+  color: var(--clay-deep);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.app-top-rule {
+  height: 5px;
+  background: linear-gradient(90deg, var(--violet) 0%, var(--violet-bright) 50%, var(--violet) 100%);
+}
